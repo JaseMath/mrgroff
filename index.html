@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MrGroff — Home</title>
+<meta name="claude:search" content="Portfolio home page for MrGroff, a product designer. Lists experience, skills, education, an about section with a resume link, and selected work; the work opens with a password. White page with black text and red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tokens (from Figma) ---------- */
+  :root {
+    --grays-black: #000000;
+    --accent: #e3423a;
+    --grays-gray-3: #c7c7cc;
+    --placeholder: #e5e5ea;
+    --white: #ffffff;
+    --tile-hover-bg: #ffffffeb;
+
+    --page-width: 1440px;
+    --page-pad-x: 96px;
+    --header-pad-y: 48px;
+
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+    --space-96: 96px;
+
+    --text-col: 480px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-padding-top: 160px; }
+  body {
+    font-family: "Roboto", system-ui, sans-serif;
+    color: var(--grays-black);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Figma text uses cap-height / alphabetic trimming on every text layer */
+  .t { text-box: trim-both cap alphabetic; }
+
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Type styles ---------- */
+  .type-h2      { font-size: 24px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; line-height: normal; white-space: nowrap; }
+  .type-link    { font-size: 16px; font-weight: 500; letter-spacing: 0.02em; line-height: normal; white-space: nowrap; }
+  .type-label   { font-size: 16px; font-weight: 400; letter-spacing: 0.02em; line-height: 24px; text-transform: uppercase; color: var(--accent); }
+  .type-body    { font-size: 16px; font-weight: 300; letter-spacing: 0.02em; line-height: 24px; }
+  .type-meta    { font-size: 16px; font-weight: 300; font-style: italic; letter-spacing: 0.02em; line-height: 24px; white-space: nowrap; }
+  .type-caret   { font-size: 10px; font-weight: 400; letter-spacing: 0.02em; line-height: 24px; white-space: nowrap; }
+
+  /* ---------- Page frame ---------- */
+  .frame { width: 100%; max-width: var(--page-width); margin: 0 auto; }
+
+  /* ---------- Site header (3037:862) ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--white);
+  }
+  .site-header .frame {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--header-pad-y) var(--page-pad-x);
+  }
+  .brand { flex: 1 0 0; min-width: 1px; display: flex; align-items: center; gap: var(--space-24); }
+  .brand > a { display: block; flex: none; }
+  .brand-logo { display: block; width: 77px; height: 16px; }
+  .header-carousel { height: 11px; width: 195px; position: relative; display: flex; align-items: center; }
+  .header-carousel p { font-size: 16px; font-weight: 300; letter-spacing: 0.02em; white-space: nowrap; }
+  .header-carousel strong { font-weight: 500; color: var(--accent); }
+  .nav { flex: 1 0 0; min-width: 1px; display: flex; align-items: center; justify-content: flex-end; gap: var(--space-24); }
+  /* Narrower windows: drop the tagline, so it never meets the links */
+  @media (max-width: 1079px) { .header-carousel { display: none; } }
+  @media (max-width: 859px) { .nav { gap: var(--space-16); } }
+
+  /* ---------- Phone header, MO-Header (3143:542): menu button, full-screen menu ---------- */
+  .menu-toggle { display: none; }
+  /* Two bars (3143:541) that meet in the middle, then rotate around that point into the X: 160ms in all, like the carets */
+  .menu-toggle svg { display: block; width: 24px; height: 24px; overflow: visible; fill: var(--accent); }
+  .menu-toggle rect { transform-origin: 12px 12px; transition: rotate 80ms ease-out, translate 80ms ease-in 80ms; }   /* closing: turn back, then part */
+  .menu-toggle rect:first-child { translate: 0 -5px; rotate: 0deg; }
+  .menu-toggle rect:last-child { translate: 0 5px; rotate: 0deg; }
+  .menu-toggle[aria-expanded="true"] rect { transition: translate 80ms ease-in, rotate 80ms ease-out 80ms; }   /* opening: meet, then turn */
+  .menu-toggle[aria-expanded="true"] rect:first-child { translate: 0 0; rotate: 45deg; }
+  .menu-toggle[aria-expanded="true"] rect:last-child { translate: 0 0; rotate: -45deg; }
+  @media (prefers-reduced-motion: reduce) { .menu-toggle rect, .menu-toggle[aria-expanded="true"] rect { transition: none; } }
+  .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+  @media (max-width: 767px) {
+    :root { --page-pad-x: 24px; --header-pad-y: 24px; }
+    html { scroll-padding-top: 120px; }
+    .menu-toggle { display: block; position: relative; flex: none; }
+    .menu-toggle::after { content: ""; position: absolute; inset: -12px; }   /* 48px to tap */
+    .nav { display: none; }
+    .site-header.is-open .nav {
+      position: fixed; inset: 0; z-index: -1;        /* covers the page, stays under the logo and the close button */
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: var(--space-48);
+      padding: 144px var(--page-pad-x) var(--space-48);
+      background: var(--white); overflow-y: auto; overscroll-behavior: contain;
+    }
+    .nav .link { flex: none; position: relative; }
+    .nav .link::after { content: ""; position: absolute; inset: -20px -24px; }   /* easy to tap */
+    html:has(.site-header.is-open) { overflow: hidden; }
+  }
+
+  /* ---------- Links component (3002:669 Default / 3002:678 Hover) ---------- */
+  .link { display: block; }
+  .link:hover, .link:focus-visible { color: var(--accent); }
+
+  /* ---------- Caret component (Show / Hide, Default / Hover) ---------- */
+  .caret { display: inline-flex; align-items: center; }
+  .caret-icon { display: block; width: 24px; height: 24px; flex: none; transition: transform 160ms ease; }
+  .caret .label-hide { display: none; }
+  [aria-expanded="true"] .caret-icon { transform: rotate(180deg); }
+  [aria-expanded="true"] .caret .label-show { display: none; }
+  [aria-expanded="true"] .caret .label-hide { display: inline; }
+  .caret:hover { color: var(--accent); }
+
+  /* Default row: Link + Caret (h 11, gap 16) */
+  .toggle-row { display: flex; align-items: center; gap: var(--space-16); height: 11px; }
+  .toggle-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+  /* ---------- Main content (2989:55) ---------- */
+  main .frame {
+    display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-48);
+    padding: 0 var(--page-pad-x) var(--space-48);
+  }
+
+  /* Section header: title + rule (2989:72) */
+  .section-header { display: flex; align-items: center; gap: var(--space-24); width: 100%; }
+  /* A border, not an image, so it stays visible in high-contrast modes;
+     `only light` stops forced dark modes from dimming the red */
+  .section-header .rule { flex: 1 0 0; min-width: 1px; border-top: 1px solid var(--accent); color-scheme: only light; }
+  /* While it moves, an SVG path stands in for the border (see "Header lines" in the script) */
+  .section-header .rule { position: relative; }
+  .section-header .rule svg { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 1px; overflow: visible; pointer-events: none; }
+  .section-header .rule path { fill: none; stroke: var(--accent); stroke-width: 1px; }
+  .section-header .rule.is-live { border-top: 0; padding-top: 1px; }
+  .section-header .rule.is-live svg { display: block; }
+  @media (forced-colors: active) { .section-header .rule path { stroke: CanvasText; } }
+
+  /* ---------- Experience (2954:273) ---------- */
+  .experience-list { display: flex; flex-direction: column; gap: var(--space-48); width: 100%; }
+  .experience { display: flex; flex-direction: column; gap: var(--space-32); width: 100%; }
+  .experience-head { display: flex; flex-direction: column; gap: var(--space-16); align-items: flex-start; }
+  .experience-body { display: flex; flex-direction: column; gap: var(--space-32); width: 100%; }
+  .block { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; }
+  .block .type-label { height: 11px; display: flex; align-items: center; }
+  .experience-body .type-body p + p,
+  .work-text .type-body p + p { margin-top: 24px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Work rows (3010:1460 …) ---------- */
+  .work-list { display: flex; flex-direction: column; gap: var(--space-48); width: 100%; }
+  .work-row { display: flex; gap: var(--space-96); align-items: flex-start; width: 100%; }
+  .work-text { display: flex; flex-direction: column; gap: var(--space-32); width: var(--text-col); flex: none; }
+  .work-text .block { max-width: var(--text-col); }
+  .work-text > [id] > .text-links { margin-top: var(--space-32); }
+
+  .screens {
+    display: flex; gap: var(--space-48); align-items: center;
+    padding-top: 70px;
+    flex: 1 1 0; min-width: 0;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .screens.top { align-items: flex-start; padding-top: 72px; }
+  .screens.flush { padding-top: 0; }
+
+  /* Work Tiles component: DT—Thumb (480×270 r8), Mobile (222×480 r16), MP4—Thumb (video, or grey until one exists) */
+  .tile { position: relative; flex: none; overflow: hidden; }
+  .tile::after { content: ""; position: absolute; inset: 0; border: 0.5px solid var(--grays-gray-3); border-radius: inherit; pointer-events: none; }
+  .tile.is-loading { background: var(--placeholder); }
+  .tile img { position: absolute; display: block; max-width: none; pointer-events: none; }
+  .tile.cover img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile-desktop { width: 480px; height: 270px; border-radius: 8px; }
+  .tile-mobile  { width: 222px; height: 480px; border-radius: 16px; }
+  .tile-video   { width: 480px; height: 270px; border-radius: 8px; background: var(--placeholder); }
+
+  /* Work Tiles/Hover-1…4 (3084:340): one overlay, wording picked at random in JS */
+  .tile-hover {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--tile-hover-bg); border: 1px solid var(--grays-black); border-radius: inherit;
+    text-align: center; white-space: pre-line;
+    opacity: 0; pointer-events: none; transition: opacity 80ms ease;
+  }
+  @media (hover: hover) {
+    .tile:hover .tile-hover { opacity: 1; }
+  }
+  .tile:focus-visible { outline: none; }
+  .tile:focus-visible .tile-hover { opacity: 1; }
+
+  /* ---------- Skillset + Education ---------- */
+  .type-item { font-size: 16px; font-weight: 400; letter-spacing: 0.02em; line-height: 24px; }
+  .skillset { display: flex; flex-wrap: wrap; gap: var(--space-48) var(--space-96); align-items: flex-start; }
+  .skillset .block { width: auto; }
+  .groups { display: flex; flex-direction: column; gap: var(--space-24); width: 100%; }
+  .block .type-link { white-space: normal; }
+  .education .block:last-child > :last-child { text-box: trim-end cap alphabetic; }
+
+  /* ---------- About, and links under a block of text ---------- */
+  .type-body strong { font-weight: 400; }
+  .text-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-32); }
+  .about { flex-wrap: wrap; row-gap: var(--space-48); }   /* narrower windows: the photo drops below the text */
+  .about-photo { display: block; flex: none; width: 420px; height: 280px; border-radius: 8px; }
+
+  /* ---------- Speed lines: drawn while a nav link flies past other sections, or during fast scrolling ---------- */
+  /* Scroll progress: fills left to right along the very top, above the nav */
+  .progress { position: fixed; left: 0; top: 0; z-index: 11; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+  /* Easter egg flash: covers everything, the nav and an open lightbox included */
+  .flash { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: rgb(227 66 58 / 64%); pointer-events: none; }   /* #E3423A at 64% */
+
+  .speed-lines { position: fixed; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }   /* over the page, under the header */
+  .section-header:focus { outline: none; }
+
+  /* ---------- Phones: one column, so the page fits the screen ---------- */
+  @media (max-width: 767px) {
+    main .frame { padding-top: var(--space-24); }
+    .work-row { flex-direction: column; flex-wrap: nowrap; gap: var(--space-32); }
+    .work-text { width: 100%; max-width: var(--text-col); }
+    .screens { flex: none; width: 100%; padding-top: 0 !important; gap: var(--space-24); }
+    .tile-desktop, .tile-video { width: min(480px, 100vw - 2 * var(--page-pad-x)); height: auto; aspect-ratio: 16 / 9; }
+    .about-photo { width: 100%; max-width: 420px; height: auto; }
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer .frame { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-24) var(--page-pad-x) var(--space-96); }
+  .footer-logo { display: block; flex: none; width: 77px; height: 16px; }
+  .footer-link { color: var(--accent); font-weight: 400; text-transform: uppercase; }
+  .footer-link:hover, .footer-link:focus-visible { color: var(--grays-black); }
+
+  /* ---------- Password field (3126:715): follows the cursor over the locked Work section ---------- */
+  .magic-word {
+    position: fixed; left: 0; top: 0; z-index: 9;   /* stays under the sticky header */
+    width: min(372px, 100vw - 32px); height: 88px; padding: 15px;   /* 16px with the outline */
+    display: flex; flex-direction: column; align-items: flex-start;
+    background: var(--white); border: 1px solid var(--grays-black); border-radius: 8px;
+    box-shadow: 0 4px 0 var(--grays-black);
+    pointer-events: none;                            /* clicks go to the page; typing goes to the field */
+  }
+  .magic-word.is-pinned { pointer-events: auto; }    /* touch or keyboard: sits at the bottom of the screen, tappable */
+  .magic-word label { display: block; white-space: nowrap; }
+  .magic-word input {
+    width: 100%; height: 29px; margin-top: var(--space-16); padding: 0;
+    font: 400 16px/1 "Roboto", system-ui, sans-serif; letter-spacing: 0.02em; text-align: left;
+    color: var(--grays-black); background: none; border: 0; border-bottom: 1px solid var(--grays-black); border-radius: 0; outline: none;
+  }
+  .magic-word.is-wrong input { border-color: var(--accent); }
+  .magic-word .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 403px) { .magic-word label { font-size: 14px; letter-spacing: 0; } }
+
+  /* ---------- Lightbox (3090:362): opens and closes instantly ---------- */
+  .lightbox {
+    --pad: 128px;   /* kept on whichever axis reaches the edge first */
+    --ratio: 16 / 9; --thumb: 480px;
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    border: 0; background: var(--tile-hover-bg); color: inherit;
+  }
+  .lightbox.is-mobile { --ratio: 222 / 480; --thumb: 222px; }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox::backdrop { background: none; }
+  html:has(.lightbox[open]) { overflow: hidden; }
+  .lightbox-frame {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--grays-black); box-shadow: 0 8px 0 var(--grays-black);
+    /* Fit inside the padding; on short or narrow windows, give up padding before going below thumbnail size */
+    width: max(
+      min(100vw - 2 * var(--pad), (100vh - 2 * var(--pad)) * (var(--ratio))),
+      min(var(--thumb), 100vw - 48px, (100vh - 48px) * (var(--ratio)))
+    );
+    aspect-ratio: var(--ratio); border-radius: 16px;
+  }
+  .lightbox-media { position: absolute; inset: 0; }
+  .lightbox-media img { position: absolute; display: block; max-width: none; }
+  .lightbox-media.cover img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .video-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--tile-hover-bg); }
+  .lightbox-media video { display: block; width: 100%; height: 100%; background: #000; }
+  /* Close: pinned to the corner of the screen, outside the frame */
+  .lightbox-close {
+    position: absolute; z-index: 1; top: var(--space-96); right: var(--space-96);
+    display: flex; align-items: center; gap: 8px; height: 24px;
+    color: var(--grays-black);
+  }
+  /* Very short windows (a phone held sideways): tuck into the corner so it stays off the image */
+  @media (max-height: 525px) { .lightbox-close { top: var(--space-16); right: var(--space-16); } }
+  .lightbox-close img { display: block; width: 24px; height: 24px; }
+  .lightbox-close:hover { color: var(--accent); }
+  .lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+</style>
+</head>
+<body>
+
+<header class="site-header" data-node-id="3037:862">
+  <div class="frame">
+    <div class="brand">
+      <a href="#top" aria-label="Groff — home"><img class="brand-logo" src="assets/686beecd30523ea3.svg" width="77" height="16" alt="GROFF"></a>
+      <div class="header-carousel">
+        <p class="t">What can I <strong id="carousel-word">DESIGN</strong> for you?</p>
+      </div>
+    </div>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.525" y="10.445" width="18.95" height="3.11"/><rect x="2.525" y="10.445" width="18.95" height="3.11"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="link type-link t" href="#experience">Experience</a>
+      <a class="link type-link t" href="#work">Work</a>
+      <a class="link type-link t" href="#skills">Skills</a>
+      <a class="link type-link t" href="#education">Education</a>
+      <a class="link type-link t" href="#about">About</a>
+      <a class="link type-link t" href="mailto:jason@mrgroff.com" target="_blank" rel="noopener">Email</a>
+      <a class="link type-link t" href="https://www.linkedin.com/in/mrgroff/" target="_blank" rel="noopener">Social</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="frame">
+    <!-- Experience -->
+    <section id="experience" class="section-header" data-node-id="2989:72">
+      <h2 class="type-h2 t">Experience</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </section>
+    <div class="experience-list" id="experience-list"></div>
+
+    <!-- Work -->
+    <section id="work" class="section-header" data-node-id="2989:107">
+      <h2 class="type-h2 t">work</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </section>
+    <div class="work-list" id="work-list"></div>
+
+    <!-- Skills -->
+    <section id="skills" class="section-header">
+      <h2 class="type-h2 t">Skills</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </section>
+    <div class="skillset">
+      <div class="block">
+        <h3 class="type-label">I use these tools</h3>
+        <div class="groups">
+          <div class="t"><p class="type-item">Adobe Creative Suite</p><p class="type-body">Photoshop<br>Illustrator<br>After Effects<br>Premiere<br>InDesign</p></div>
+          <div class="t"><p class="type-item">Figma</p></div>
+          <div class="t"><p class="type-item">Claude</p><p class="type-body">Code<br>Design</p></div>
+          <div class="t"><p class="type-item">Maxon Cinema4D</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <h3 class="type-label">To do these things</h3>
+        <p class="type-body t">UI/UX Design<br>Design Engineering<br>Motion Graphics Animation<br>Digital Illustration<br>Branding<br>Copywriting</p>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <section id="education" class="section-header">
+      <h2 class="type-h2 t">Education</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </section>
+    <div class="education groups">
+      <div class="block">
+        <h3 class="type-label">I went into debt at</h3>
+        <p class="type-item t">The Art Institute of Colorado</p>
+      </div>
+      <div class="block">
+        <h3 class="type-label">Getting this degree</h3>
+        <p class="type-link">Bachelor of Arts (2007)</p>
+        <p class="type-body t">Digital Media Production<br>Visual Effects &amp; Motion Graphics (VEMG)</p>
+      </div>
+      <div class="block">
+        <h3 class="type-label">And hold these honors</h3>
+        <p class="type-link">Par Excellence&nbsp; (2007)</p>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="section-header">
+      <h2 class="type-h2 t">About</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </section>
+    <div class="work-row about">
+      <div class="work-text">
+        <div class="block">
+          <h3 class="type-label">It’s Me, Jason</h3>
+          <div class="type-body t">
+            <p>I’m a detail-oriented perfectionist with a penchant for aesthetics and an eye for polish. My design approach is a blend of creativity and innovation, paired with years of cross-discipline experience that includes product, animation, and branding.</p>
+            <p>I’m also everywhere as <strong>@JaseMath</strong>. Perhaps we can be friends!</p>
+            <p><strong>TL;DR:</strong> Creator and chaotic good. 3-time coloring contest winner. 1994 Blockbuster World Video Game Championship finalist.</p>
+            <p><strong>Browsing on desktop? On your keyboard, press:</strong><br><em>Up Up Down Down Left Right Left Right B A Return</em></p>
+          </div>
+        </div>
+        <div class="text-links"><a class="link type-link t" href="Other/jgroff_resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+      </div>
+      <img class="about-photo" src="Other/jason_1987.webp" width="420" height="280" alt="A 1987 school photo of a smiling kid in a red sweater, lying on a wooden table">
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="frame">
+    <div class="section-header">
+      <img class="footer-logo" src="assets/686beecd30523ea3.svg" width="77" height="16" alt="GROFF">
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <p class="type-body t">©2014—Right now. All rights reserved. The work shown herein was designed and/or animated, either in part or whole, by myself, including any presented screens. I’m happy to provide additional design documentation and/or workflows where possible. Also, I’m a published author, in which case my debut novel is available for purchase <a class="footer-link" href="https://www.amazon.com/Kindness-Twice-Jason-Mathew-ebook/dp/B0DQ2BG7GP" target="_blank" rel="noopener">Here</a></p>
+  </div>
+</footer>
+
+<div class="progress" aria-hidden="true"></div>
+
+<audio id="contra" src="Other/contra_jungle.mp3" preload="none"></audio>
+
+<form class="magic-word" id="magic-word" hidden>
+  <label class="type-label t" for="magic-word-input">To see the work, enter the magic word</label>
+  <input id="magic-word-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+  <span class="status" role="status"></span>
+</form>
+
+<dialog class="lightbox" id="lightbox">
+  <button type="button" class="lightbox-close type-label"><img src="assets/close.svg" alt="">Close</button>
+  <div class="lightbox-frame">
+    <div class="lightbox-media"></div>
+  </div>
+</dialog>
+
+<script>
+  const A = (f) => `assets/${f}`;
+  // Tile order follows the Figma frame, which is not always the filename order.
+  const CARET_SRC = A('899cfe84bee3343b.svg');
+
+  /* ---------- Data ---------- */
+  const experiences = [
+    {
+      company: 'Biofire', meta: 'Broomfield, CO; 03/25–01/27', open: false,
+      role: 'Principal Product Designer',
+      body: [
+        'Led both UX and UI for all digital product offerings, as well as handling production and animation duties for internal and external pursuits.',
+        'Additionally, I worked closely with developers from concept through deployment, turning rough ideas into actionable goals, acting as a go-between for design engineering and company leadership.'
+      ]
+    },
+    { company: 'Ogilvy', meta: 'Denver, CO; 08/22–02/25', open: false },
+    { company: 'Deloitte Digital', meta: 'Denver, CO; 07/14–02/21', open: false },
+  ];
+
+  // Encrypted Work content (AES-256-GCM). The key is made from the password; neither is stored here.
+  const vault = (() => {
+    const unbase = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const salt = unbase('sbXI5a9vUxOvx81U2GkNaw==');
+    const data = unbase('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');
+    const decrypt = (key, bytes) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.subarray(0, 12) }, key, bytes.subarray(12));
+    let key = null, raw = null, media = {};
+    const images = new Map();
+
+    const unpack = async (bits) => {
+      const k = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+      let plain;
+      try { plain = await decrypt(k, data); } catch { return null; }   // wrong password
+      const content = JSON.parse(new TextDecoder().decode(plain));
+      key = k; raw = new Uint8Array(bits); media = content.media;
+      return content.works;
+    };
+    const load = async (src, { signal, onProgress } = {}) => {
+      const { type, size } = media[src];
+      const res = await fetch(src, { signal });
+      if (!res.ok) throw new Error(`${res.status} for ${src}`);
+      const bytes = new Uint8Array(size), reader = res.body.getReader();
+      let at = 0;
+      for (let part; !(part = await reader.read()).done;) { bytes.set(part.value, at); at += part.value.length; onProgress?.(at / size); }
+      if (at !== size) throw new Error(`Incomplete download: ${src}`);
+      return URL.createObjectURL(new Blob([await decrypt(key, bytes)], { type }));
+    };
+
+    return {
+      names: ["Samsung","Chipotle","Biofire","Fluid Truck","Fluid Truck (Branding)","UBS","ADO","Walmart","Chevron","Deloitte","Kroger","Kohl’s","AI Ignition","Epson"],
+      open: async (word) => {
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveBits']);
+        return unpack(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 1000000 }, base, 256));
+      },
+      // Kept for this tab only, so a reload doesn't ask again
+      remember: () => { try { sessionStorage.setItem('work-key', btoa(String.fromCharCode(...raw))); } catch {} },
+      restore: async () => { try { const k = sessionStorage.getItem('work-key'); return k ? await unpack(unbase(k)) : null; } catch { return null; } },
+      media: (src, options) => {
+        if (media[src].type.startsWith('video/')) return load(src, options);
+        if (!images.has(src)) images.set(src, load(src, options).catch((err) => { images.delete(src); throw err; }));
+        return images.get(src);
+      },
+    };
+  })();
+
+  /* ---------- Components ---------- */
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  const Caret = () => `
+    <span class="caret">
+      <img class="caret-icon" src="${CARET_SRC}" width="24" height="24" alt="">
+      <span class="type-caret t label-show">Show</span>
+      <span class="type-caret t label-hide">Hide</span>
+    </span>`;
+
+  const ToggleRow = (title, id, open) => `
+    <button class="toggle-row" aria-expanded="${open}" aria-controls="${id}">
+      <span class="link type-link t">${esc(title)}</span>
+      ${Caret()}
+    </button>`;
+
+  // Links under a project's text; one without an address yet is left out
+  const TextLinks = (links = []) => {
+    const ready = links.filter(([, url]) => url);
+    return ready.length ? `<div class="text-links">${ready.map(([label, url]) => `<a class="link type-link t" href="${esc(url).replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')}</div>` : '';
+  };
+  const Paragraphs = (arr) => arr.map(p => `<p>${esc(p)}</p>`).join('');
+
+  const Block = (label, bodyHtml) => `
+    <div class="block">
+      <p class="type-label t">${label}</p>
+      <div class="type-body t">${bodyHtml}</div>
+    </div>`;
+
+  const TileHover = () => `<div class="tile-hover" aria-hidden="true"><p class="type-label t"></p></div>`;
+
+  const Tile = (t, label) => {
+    if (t.kind === 'video' && !t.src) return `<div class="tile tile-video" role="img" aria-label="${label} (coming soon)"></div>`;
+    const style = t.crop
+      ? ` style="width:${t.crop.w || '100%'};height:${t.crop.h};left:${t.crop.left || '0'};top:${t.crop.top}"`
+      : '';
+    return `<button type="button" class="tile tile-${t.kind}${t.crop ? '' : ' cover'} is-loading" aria-label="Enlarge ${label}"${t.kind === 'video' ? ` data-video="${t.src}"` : ''}>`
+      + `<img data-src="${t.poster || t.src}" alt=""${style}>${TileHover()}</button>`;
+  };
+
+  const Experience = (e, i) => {
+    const id = `exp-${i}`;
+    const details = e.role ? `
+      <div class="experience-body" id="${id}" ${e.open ? '' : 'hidden'}>
+        ${Block('Working as a', `<p>${esc(e.role)}</p>`)}
+        ${Block('While doing these things', Paragraphs(e.body))}
+      </div>` : `<div id="${id}" hidden></div>`;
+    return `
+      <article class="experience">
+        <div class="experience-head">
+          ${ToggleRow(e.company, id, e.open)}
+          <p class="type-meta t">${esc(e.meta)}</p>
+        </div>
+        ${details}
+      </article>`;
+  };
+
+  const alignClass = { center: '', top: ' top', 'top-70': ' top', flush: ' flush' };
+
+  // Before the password: the name only, no text and no images
+  const LockedWork = (name, i) => `<article class="work-row"><div class="work-text">${ToggleRow(name, `work-${i}`, false)}</div></article>`;
+
+  const Work = (w, i) => {
+    const id = `work-${i}`;
+    const screensStyle = w.align === 'top-70' ? ' style="padding-top:70px"' : '';
+    return `
+      <article class="work-row">
+        <div class="work-text">
+          ${ToggleRow(w.name, id, !!w.open)}
+          <div id="${id}"${w.open ? '' : ' hidden'}>${Block('result', Paragraphs(w.text))}${TextLinks(w.links)}</div>
+        </div>
+        <div class="screens${alignClass[w.align]}" data-for="${id}" role="group" aria-label="${esc(w.name)} screens"${screensStyle}${w.open ? '' : ' hidden'}>
+          ${w.tiles.map((t, n) => Tile(t, `${esc(w.name)} ${t.kind === 'video' ? 'video' : `screen ${n + 1}`}`)).join('')}
+        </div>
+      </article>`;
+  };
+
+  document.getElementById('experience-list').innerHTML = experiences.map(Experience).join('');
+
+  /* ---------- Password ---------- */
+  const LOCK_FROM = '#work', LOCK_TO = '#education';   // the field shows between these two headings
+  const CURSOR_GAP = 24;                               // px between the cursor and the field
+  const TYPING_PAUSE = 350;                            // ms after the last key before the word is tried
+
+  let unlocked = false;
+  const workList = document.getElementById('work-list');
+  workList.innerHTML = vault.names.map(LockedWork).join('');
+
+  // Images load (and decrypt) the first time their project is opened
+  const loadImages = (screens) => screens.querySelectorAll('.is-loading img').forEach(async (img) => {
+    try { img.src = await vault.media(img.dataset.src); await img.decode(); img.parentElement.classList.remove('is-loading'); }
+    catch (err) { console.error('Could not load', img.dataset.src, err); }   // tried again when the project is reopened
+  });
+
+  // A linked file (the brand guide) is encrypted too: its tab opens right away, then shows the file once it's ready
+  const openFile = async (ev) => {
+    const link = ev.target.closest('a[href^="locked/"]');
+    if (!link || ev.button > 1) return;
+    ev.preventDefault();
+    const tab = window.open('', '_blank'), name = link.textContent;
+    const say = (words) => { if (tab && !tab.closed) tab.document.body.textContent = words; };
+    if (tab) { tab.document.title = name; tab.document.body.style.cssText = 'margin: 48px; font: 300 16px/24px Roboto, sans-serif'; }
+    say('Loading');
+    try {
+      const url = await vault.media(link.getAttribute('href'), { onProgress: (part) => say(`Loading ${Math.round(part * 100)}%`) });
+      (tab || window).location.href = url;
+    } catch (err) { console.error('Could not load', name, err); say(`${name} couldn’t load. Close this tab and try again.`); }
+  };
+  workList.addEventListener('click', openFile);
+  workList.addEventListener('auxclick', openFile);
+
+  const magic = document.getElementById('magic-word');
+  const magicInput = document.getElementById('magic-word-input');
+  const magicStatus = magic.querySelector('.status');
+  // Wrong password: a quick side-to-side shake. Uses translate, so the box keeps following the cursor meanwhile
+  const shake = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    magic.animate({ translate: ['0', '-8px', '8px', '-6px', '6px', '-3px', '3px', '0'] }, { duration: 400, easing: 'ease-in-out' });
+  };
+
+  const showWork = (works) => {
+    unlocked = true;
+    magic.remove();
+    workList.innerHTML = works.map(Work).join('');
+    workList.querySelectorAll('.tile-hover').forEach(setUpTile);
+  };
+
+  function askForPassword() {
+    const header = document.querySelector('.site-header');
+    const from = document.querySelector(LOCK_FROM), to = document.querySelector(LOCK_TO);
+    let cursor = null;   // last mouse position; null for touch and keyboard visitors
+    const stop = new AbortController(), on = { signal: stop.signal, passive: true };
+
+    const view = window.visualViewport;   // the part really on screen (smaller when a phone keyboard is up)
+    const place = () => {
+      const top = Math.max(header.offsetHeight, from.getBoundingClientRect().top);
+      const bottom = Math.min(innerHeight, to.getBoundingClientRect().top);
+      const typing = document.activeElement === magicInput;
+      const inWork = workList.contains(document.activeElement);
+      // Mouse: show while the cursor is in the section. Touch or keyboard: show while the section fills the middle of the screen.
+      const show = cursor ? cursor.y >= top && cursor.y < bottom
+        : bottom > top && (inWork || typing || (top < view.offsetTop + view.height / 2 && bottom > view.offsetTop + view.height / 2));
+      const wasFollowing = !magic.hidden && !magic.classList.contains('is-pinned');
+      magic.hidden = !show;
+      if (!show) return;
+      magic.classList.toggle('is-pinned', !cursor);
+      const w = magic.offsetWidth, h = magic.offsetHeight + 4, edge = 16;
+      if (!cursor) {
+        const px = view.offsetLeft + (view.width - w) / 2, py = view.offsetTop + view.height - h - CURSOR_GAP;
+        magic.style.transform = `translate(${Math.round(px)}px, ${Math.round(py)}px)`;
+        return;
+      }
+      const x = Math.min(Math.max(cursor.x - w / 2, edge), document.documentElement.clientWidth - w - edge);
+      const y = cursor.y + CURSOR_GAP + h + edge <= innerHeight ? cursor.y + CURSOR_GAP : cursor.y - CURSOR_GAP - h;
+      magic.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      if (!wasFollowing) magicInput.focus({ preventScroll: true });   // ready to type, no click needed
+    };
+
+    const track = (ev) => { cursor = ev.pointerType === 'touch' ? null : { x: ev.clientX, y: ev.clientY }; place(); };
+    addEventListener('pointermove', track, on);
+    addEventListener('pointerdown', track, on);
+    addEventListener('scroll', place, on);
+    addEventListener('resize', place, on);
+    view.addEventListener('resize', place, on);
+    view.addEventListener('scroll', place, on);
+    document.addEventListener('focusin', place, on);
+
+    // Typing always lands in the field while it is showing, whatever was clicked last
+    document.addEventListener('keydown', (ev) => {
+      if (magic.hidden || ev.metaKey || ev.ctrlKey || ev.altKey || document.activeElement === magicInput) return;
+      if ((ev.key.length === 1 && ev.key !== ' ') || ev.key === 'Backspace') magicInput.focus({ preventScroll: true });
+    }, { signal: stop.signal });
+
+    let latest = 0, pause = 0;
+    const tryWord = async (final) => {
+      clearTimeout(pause);
+      const attempt = ++latest, word = magicInput.value;
+      if (!word) return;
+      const works = await vault.open(word);
+      if (unlocked || attempt !== latest) return;   // something newer was typed meanwhile
+      if (works) { vault.remember(); stop.abort(); showWork(works); }
+      else if (final) {
+        magicInput.value = '';
+        magic.classList.add('is-wrong');
+        shake();
+        magicStatus.textContent = 'That isn’t the magic word. Try again.';
+      }
+    };
+    // The right word opens by itself after a short pause; Enter tries it straight away
+    magicInput.addEventListener('input', () => {
+      latest++;
+      magic.classList.remove('is-wrong');
+      magicStatus.textContent = '';
+      clearTimeout(pause);
+      pause = setTimeout(() => tryWord(false), TYPING_PAUSE);
+    });
+    magic.addEventListener('submit', (ev) => { ev.preventDefault(); tryWord(true); });
+    requestAnimationFrame(place);
+  }
+  vault.restore().then((works) => (works ? showWork(works) : askForPassword()));
+
+  /* ---------- Interactions ---------- */
+  // Click Default row → toggle Show/Hide (Figma: ON_CLICK → CHANGE_TO)
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.toggle-row');
+    if (!btn) return;
+    if (!unlocked && workList.contains(btn)) { if (!magic.hidden) magicInput.focus({ preventScroll: true }); return; }   // locked
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    // Add half a turn per click so the caret always rotates clockwise (never unwinds)
+    const icon = btn.querySelector('.caret-icon');
+    const turn = Number(icon.dataset.turn ?? (open ? 0 : 180)) + 180;
+    icon.dataset.turn = turn;
+    icon.style.transform = `rotate(${turn}deg)`;
+    const id = btn.getAttribute('aria-controls');
+    document.getElementById(id).hidden = !open;
+    const screens = document.querySelector(`.screens[data-for="${id}"]`);
+    if (screens) { screens.hidden = !open; if (open) loadImages(screens); }
+  });
+
+  // Tile hover: random wording each time, never the same one twice in a row
+  const hoverLines = ['Make this\nbigger', 'Zoom and\nenhance this', 'Enlarge\nthis', 'Increase the size\nof this'];
+  let lastLine = null;
+  function setUpTile(overlay) {
+    const tile = overlay.parentElement;
+    const pick = () => {
+      const options = hoverLines.filter(line => line !== lastLine);
+      lastLine = options[Math.floor(Math.random() * options.length)];
+      overlay.firstElementChild.textContent = lastLine;
+    };
+    tile.addEventListener('mouseenter', pick);
+    tile.addEventListener('focus', () => { if (tile.matches(':focus-visible') && !tile.matches(':hover')) pick(); });
+    tile.addEventListener('click', () => openLightbox(tile));
+  }
+
+  // Lightbox: shows the tile's own framing, larger. Click anywhere or press Esc to close.
+  const lightbox = document.getElementById('lightbox');
+  const lightboxMedia = lightbox.querySelector('.lightbox-media');
+
+  const VIDEO_DELAY = 2000;  // ms the still shows before a video starts by itself
+  let videoTimer = 0, videoLoad = null;
+
+  function openLightbox(tile) {
+    clearTimeout(videoTimer);
+    videoLoad?.abort();
+    const label = tile.getAttribute('aria-label').replace('Enlarge ', '');
+    let media;
+    if (tile.dataset.video) {
+      media = document.createElement('video');
+      Object.assign(media, { poster: tile.querySelector('img').src, controls: true, preload: 'auto', playsInline: true });
+      media.setAttribute('aria-label', label);
+    } else {
+      media = tile.querySelector('img').cloneNode();
+      if (!media.src) vault.media(media.dataset.src).then((url) => { media.src = url; }, console.error);
+      media.alt = label;
+    }
+    lightbox.classList.toggle('is-mobile', tile.classList.contains('tile-mobile'));
+    lightbox.setAttribute('aria-label', label);
+    lightboxMedia.classList.toggle('cover', tile.classList.contains('cover'));
+    lightboxMedia.replaceChildren(media);
+    lightbox.showModal();
+    if (tile.dataset.video) startVideo(media, tile.dataset.video);
+  }
+
+  async function startVideo(media, src) {
+    const load = videoLoad = new AbortController();
+    const delay = new Promise((done) => { videoTimer = setTimeout(done, VIDEO_DELAY); });
+    let progress = '', overlay = null;
+    const showProgress = () => { if (overlay) overlay.firstElementChild.textContent = `Loading${progress}`; };
+    let url = null;
+    const ready = vault.media(src, { signal: load.signal, onProgress: (part) => { progress = ` ${Math.round(part * 100)}%`; showProgress(); } })
+      .then((u) => { url = u; if (!load.signal.aborted) media.src = u; });
+    media.addEventListener('play', () => clearTimeout(videoTimer), { once: true });  // visitor pressed play first
+    load.signal.addEventListener('abort', () => { if (url?.startsWith('blob:')) URL.revokeObjectURL(url); });
+    delay.then(() => {
+      if (url || load.signal.aborted) return;
+      overlay = document.createElement('div');       // still downloading after the delay: say so
+      overlay.className = 'video-loading';
+      overlay.innerHTML = '<p class="type-label t"></p>';
+      showProgress();
+      lightboxMedia.append(overlay);
+    });
+    try { await ready; await delay; }
+    catch (err) {
+      if (!load.signal.aborted) { console.error(err); await delay; if (overlay) overlay.firstElementChild.textContent = 'This video didn’t load'; }
+      return;
+    }
+    overlay?.remove();
+    if (load.signal.aborted) return;
+    // If the browser refuses to start sound by itself, play muted instead
+    media.play().catch((err) => { if (err.name === 'NotAllowedError') { media.muted = true; media.play().catch(() => {}); } });
+  }
+  lightbox.addEventListener('click', (ev) => { if (ev.target.tagName !== 'VIDEO') lightbox.close(); });
+  lightbox.addEventListener('close', () => {
+    if (lightbox.open) return;  // already reopened: this event is from the previous close
+    clearTimeout(videoTimer);
+    videoLoad?.abort();
+    const video = lightboxMedia.querySelector('video');
+    if (video) { video.pause(); video.removeAttribute('src'); video.load(); }  // stop the download too
+    lightboxMedia.replaceChildren();
+  });
+
+  // Header lines: a pointed ripple, like a seismograph trace, runs out from the spot where the cursor crosses. Faster crossing = taller wave.
+  const LINE = {
+    minWave: 2,       // px, wave height for a very slow crossing
+    maxWave: 12.5,    // px, starting strength of a very fast crossing (before it spreads and fades)
+    cap: 8,           // px, the line never moves further than this from its resting place
+    wavelength: 120,  // px
+    travel: 560,      // px per second the ripple spreads
+    fade: 0.7,        // seconds for the ripple to die down to about a third
+  };
+  function HeaderLine(rule) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const path = document.createElementNS(NS, 'path');
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.append(path);
+    rule.append(svg);
+
+    const siteHeader = document.querySelector('.site-header');
+    let ripples = [], last = null, frame = 0;
+
+    const draw = (now) => {
+      ripples = ripples.filter((p) => Math.abs(p.height) * Math.exp(-(now - p.start) / 1000 / LINE.fade) > 0.15);
+      if (!ripples.length) { frame = 0; rule.classList.remove('is-live'); return; }
+
+      const box = rule.getBoundingClientRect();
+      const k = 2 * Math.PI / LINE.wavelength;
+      const xs = [], ys = [];
+      for (let i = 0, n = Math.ceil(box.width); i <= n; i++) {
+        const x = box.width * i / n;
+        let y = 0;
+        for (const p of ripples) {
+          const t = Math.max(0, now - p.start) / 1000;
+          const d = Math.hypot(x - p.x, 30) - 30;            // distance, rounded off at the crossing point
+          const phase = k * (LINE.travel * t - d);
+          if (phase > 0) y += p.height * Math.sin(phase) * Math.min(1, phase / Math.PI) * Math.exp(-t / LINE.fade - d / 500);
+        }
+        const end = Math.min(1, Math.min(x, box.width - x) / 60);
+        xs.push(x);
+        ys.push(y * end * end * (3 - 2 * end));               // both ends stay pinned
+      }
+      // Cap by scaling the whole wave, so it keeps its points instead of being clipped flat
+      const scale = Math.min(1, LINE.cap / Math.max(...ys.map(Math.abs), 1e-6));
+      // Sharp points: keep only the wave's peaks, dips and where it meets the flat line, joined by straight lines
+      const isTip = (i) => { const a = ys[i] - ys[i - 1], b = ys[i + 1] - ys[i]; return a * b <= 0 && (a !== 0 || b !== 0); };
+      const tips = xs.map((_, i) => i).filter((i) => i === 0 || i === xs.length - 1 || isTip(i));
+      path.setAttribute('d', `M${tips.map((i) => `${xs[i].toFixed(1)} ${(ys[i] * scale + 0.5).toFixed(2)}`).join('L')}`);
+      frame = requestAnimationFrame(draw);
+    };
+
+    const rest = () => { last = null; };
+
+    const move = (ev) => {
+      const box = rule.getBoundingClientRect();
+      if (ev.pointerType === 'touch' || lightbox.open || box.top < siteHeader.offsetHeight) return rest();
+      const x = ev.clientX - box.left, y = ev.clientY - box.top - 0.5;
+
+      if (last && (last.y < 0) !== (y < 0)) {
+        const at = last.x + (x - last.x) * (last.y / (last.y - y));   // exact crossing point, even in one big jump
+        if (at >= 0 && at <= box.width) {
+          const speed = Math.hypot(x - last.x, y - last.y) / Math.min(Math.max(ev.timeStamp - last.time, 4), 40);  // px per ms; a pause before a flick doesn't count
+          const height = LINE.minWave + (LINE.maxWave - LINE.minWave) * (1 - Math.exp(-speed / 1.5));
+          ripples = [...ripples.slice(-5), { x: at, start: performance.now(), height: y >= 0 ? height : -height }];
+          if (!frame) frame = requestAnimationFrame((now) => { rule.classList.add('is-live'); draw(now); });
+        }
+      }
+      last = { x, y, time: ev.timeStamp };
+    };
+
+    addEventListener('pointermove', move, { passive: true });
+    addEventListener('scroll', rest, { passive: true });
+    document.documentElement.addEventListener('pointerleave', rest);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.section-header .rule').forEach(HeaderLine);
+
+  // Scroll progress bar
+  {
+    const bar = document.querySelector('.progress'), page = document.documentElement;
+    const fill = () => {
+      const room = page.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0})`;
+    };
+    addEventListener('scroll', fill, { passive: true });
+    addEventListener('resize', fill);
+    new ResizeObserver(fill).observe(document.body);      // sections opening and closing change the length
+    fill();
+  }
+
+  // Easter egg: up up down down left right left right B A Enter plays the music. The same again stops it
+  {
+    const CODE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a', 'enter'];
+    const music = document.getElementById('contra');
+    let pressed = [], flash = null;
+    // Three flashes, kept under three a second: faster red flashing can trigger seizures
+    const flashScreen = () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      flash?.remove();
+      const el = flash = document.createElement('div');
+      el.className = 'flash'; el.popover = 'manual'; el.setAttribute('aria-hidden', 'true');
+      document.body.append(el); el.showPopover();
+      for (const [ms, opacity] of [[200, 0], [400, 1], [600, 0], [800, 1]]) setTimeout(() => { el.style.opacity = opacity; }, ms);
+      setTimeout(() => el.remove(), 1000);
+    };
+    addEventListener('keydown', (ev) => {
+      if (ev.repeat || ['Shift', 'CapsLock'].includes(ev.key)) return;
+      pressed = [...pressed, (ev.key || '').toLowerCase()].slice(-CODE.length);
+      const upTo = (n) => pressed.length >= n && pressed.slice(-n).every((key, i) => key === CODE[i]);
+      if (![9, 10, 11].some(upTo)) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();      // B, A and Enter stay out of the password box
+      if (!upTo(CODE.length)) return;
+      pressed = [];
+      flashScreen();
+      if (music.paused) { music.currentTime = 0; music.play().catch(() => {}); } else music.pause();
+    }, true);
+  }
+
+  // Phone menu: opens and closes instantly
+  {
+    const header = document.querySelector('.site-header'), toggle = header.querySelector('.menu-toggle');
+    const setMenu = (open) => {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      document.querySelectorAll('main, .site-footer, .magic-word').forEach((el) => { el.inert = open; });   // nothing behind the menu can be reached
+    };
+    toggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+    header.addEventListener('click', (ev) => { if (ev.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); toggle.focus(); } });
+    matchMedia('(min-width: 768px)').addEventListener('change', (ev) => { if (ev.matches) setMenu(false); });
+  }
+
+  // Nav links glide to their section. Flying past one or more sections adds vertical speed lines.
+  {
+    const GLIDE = {
+      min: 500, max: 1200,   // ms, shortest and longest glide
+      perPx: 0.3,            // ms added per pixel travelled
+      lines: [0, 16, 24, 32],   // how many speed lines when 0, 1, 2 or 3 sections are skipped
+      length: 0.55,          // longest line, as a share of the window height
+    };
+    const WHEEL = {
+      from: 2.5, full: 4,    // px per ms: scroll speed where lines first appear, and where all of them show
+      over: 120,             // ms the speed is averaged over, so one click of a mouse wheel doesn't count as fast
+      few: 8,                // lines at the lowest of those speeds; the most is the last number in GLIDE.lines
+    };
+    const header = document.querySelector('.site-header');
+    const sections = [...document.querySelectorAll('main > .frame > .section-header')];
+    const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+    const speedAt = (t) => (t < 0.5 ? 2 * t : 2 - 2 * t) ** 2;   // 0 at both ends, 1 in the middle
+    let stop = null, arrived = null;
+
+    const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+    const topOf = (el) => {
+      if (!sections.includes(el)) return 0;                      // the logo: top of the page
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      return Math.max(0, Math.min(maxScroll(), el.getBoundingClientRect().top + scrollY - pad));
+    };
+    // The section being looked at now
+    const current = () => {
+      if (arrived && Math.abs(arrived.y - scrollY) < 2) return arrived.index;
+      if (maxScroll() > 0 && scrollY >= maxScroll() - 2) return sections.length - 1;
+      const line = header.offsetHeight + innerHeight * 0.25;
+      return Math.max(0, sections.findLastIndex((s) => s.getBoundingClientRect().top <= line));
+    };
+
+    const speedLines = (count) => {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'speed-lines';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.append(canvas);
+      const top = header.offsetHeight;                               // starts below the header, never over it
+      canvas.style.top = `${top}px`;
+      canvas.style.height = `calc(100% - ${top}px)`;
+      const W = innerWidth, H = innerHeight - top, dpr = devicePixelRatio || 1;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const css = getComputedStyle(document.documentElement);
+      const red = css.getPropertyValue('--accent').trim(), black = css.getPropertyValue('--grays-black').trim();
+      const order = Array.from({ length: count }, (_, i) => i).sort(() => Math.random() - 0.5);   // which lines show first
+      const lines = Array.from({ length: count }, (_, i) => ({
+        rank: order[i],
+        x: Math.round((i + Math.random()) / count * W) + 0.5,   // spread evenly, never in a grid
+        y: Math.random(), size: 0.35 + Math.random() * 0.65,
+        pace: 1.2 + Math.random() * 1.6,                              // each runs a little faster than the page
+        color: Math.random() < 0.5 ? red : black,
+      }));
+      return {
+        draw: (moved, speed, down, shown = count) => {
+          ctx.clearRect(0, 0, W, H);
+          for (const l of lines) {
+            const len = H * GLIDE.length * l.size * speed, span = H * (1 + GLIDE.length);
+            const there = Math.min(1, shown - l.rank);                // lines fade in and out one by one
+            if (len < 2 || there <= 0) continue;
+            const run = (l.y * span + moved * l.pace) % span;         // distance covered, wrapping round
+            const tip = down ? H - run : run, tail = down ? tip + len : tip - len;
+            const fade = ctx.createLinearGradient(0, tip, 0, tail);
+            fade.addColorStop(0, l.color); fade.addColorStop(1, 'transparent');
+            ctx.globalAlpha = Math.min(1, speed * 1.5) * there;
+            ctx.strokeStyle = fade;
+            ctx.beginPath(); ctx.moveTo(l.x, tip); ctx.lineTo(l.x, tail); ctx.stroke();
+          }
+        },
+        remove: () => canvas.remove(),
+      };
+    };
+
+    const glide = (el) => {
+      stop?.();
+      const from = scrollY, index = Math.max(0, sections.indexOf(el));
+      const skipped = Math.max(0, Math.abs(index - current()) - 1);   // sections passed on the way
+      const count = GLIDE.lines[Math.min(skipped, GLIDE.lines.length - 1)];
+      const distance = Math.abs(topOf(el) - from), down = topOf(el) > from;
+      if (distance < 1) { arrived = { y: scrollY, index }; return; }
+      const time = Math.min(GLIDE.max, GLIDE.min + distance * GLIDE.perPx);
+      const streaks = count ? speedLines(count) : null;
+      const off = new AbortController();
+      let frame = 0, start = 0;
+      stop = () => { cancelAnimationFrame(frame); off.abort(); streaks?.remove(); stop = null; };
+      const step = (now) => {
+        start ||= now;
+        const t = Math.min(1, (now - start) / time);
+        scrollTo({ top: from + (topOf(el) - from) * ease(t), behavior: 'instant' });
+        streaks?.draw(distance * ease(t), speedAt(t), down);
+        if (t < 1) { frame = requestAnimationFrame(step); return; }
+        stop();
+        arrived = { y: scrollY, index };
+      };
+      frame = requestAnimationFrame(step);
+      // The visitor can always take over
+      for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(type, () => stop?.(), { passive: true, signal: off.signal });
+    };
+
+    // Mouse wheel and trackpad: slow scrolling shows nothing, then the faster it goes, the more lines
+    let watching = false;
+    const watch = () => {
+      const most = GLIDE.lines.at(-1);
+      let streaks = null, y = scrollY, time = performance.now(), speed = 0, moved = 0, still = 0, trail = [{ y, time }];
+      watching = true;
+      const step = (now) => {
+        const ms = Math.min(50, now - time), by = scrollY - y;
+        if (ms < 1) { requestAnimationFrame(step); return; }
+        y = scrollY; time = now;
+        trail.push({ y, time });
+        while (trail.length > 2 && now - trail[1].time >= WHEEL.over) trail.shift();
+        const pace = (y - trail[0].y) / Math.max(WHEEL.over, now - trail[0].time);
+        if (stop) speed = 0;                                             // a nav glide draws its own lines
+        else if (Math.abs(pace) > Math.abs(speed)) speed = pace;
+        else speed += (pace - speed) * (1 - Math.exp(-ms / 140));        // fades out gently
+        moved += Math.abs(by);
+        still = by ? 0 : still + ms;
+        const power = Math.min(1, (Math.abs(speed) - WHEEL.from) / (WHEEL.full - WHEEL.from));
+        if (power > 0) {
+          streaks ||= speedLines(most);
+          streaks.draw(moved, 0.3 + 0.7 * power, speed > 0, WHEEL.few + (most - WHEEL.few) * power);
+        } else if (streaks) {
+          const left = Math.abs(speed) / WHEEL.from;                      // the last few fade away
+          streaks.draw(moved, 0.3 * left, speed > 0, WHEEL.few * left);
+        }
+        if (still < 400 && !stop) { requestAnimationFrame(step); return; }
+        streaks?.remove();
+        watching = false;
+      };
+      requestAnimationFrame(step);
+    };
+    addEventListener('wheel', (ev) => {
+      if (watching || ev.ctrlKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // ctrl = pinch zoom
+      watch();
+    }, { passive: true });
+
+    document.addEventListener('click', (ev) => {
+      const link = ev.target.closest('a[href^="#"]');
+      const el = link && document.getElementById(link.hash.slice(1));
+      if (!el || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // jumps straight there, as before
+      ev.preventDefault();
+      try { history.pushState(null, '', link.hash); } catch {}
+      if (sections.includes(el)) { el.tabIndex = -1; el.focus({ preventScroll: true }); }   // the Tab key carries on from here
+      glide(el);
+    });
+  }
+
+  // Header carousel (Figma: AFTER_DELAY 4.8s, Design → Animate → Engineer)
+  const words = ['DESIGN', 'ANIMATE', 'ENGINEER'];
+  let w = 0;
+  const wordEl = document.getElementById('carousel-word');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { w = (w + 1) % words.length; wordEl.textContent = words[w]; }, 4800);
+  }
+</script>
+</body>
+</html>
